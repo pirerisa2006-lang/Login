@@ -6,8 +6,8 @@
     <div class="row mt-5">
       <div class="col-md-6 mx-auto text-center">
         <div class="feature-icon"><i class="fa fa-lock" aria-hidden="true"></i></div>
-        <h2>Inicia sesión para ver las páginas</h2>
-        <p class="lead">Las páginas solo están disponibles para usuarios registrados.</p>
+        <h2>Inicia sesión para ver tus páginas</h2>
+        <p class="lead">Las páginas son personales: cada usuario solo ve las suyas.</p>
         <a href="{% url 'login' %}?next={{ next|urlencode }}" class="btn btn-primary btn-lg">Iniciar sesión</a>
         <p class="mt-3">¿No tienes cuenta? <a href="{% url 'signup' %}">Regístrate</a></p>
       </div>

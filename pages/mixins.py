@@ -25,3 +25,13 @@ class LoginPromptMixin:
         if not request.user.is_authenticated:
             return render(request, self.login_prompt_template, {'next': request.get_full_path()})
         return super().dispatch(request, *args, **kwargs)
+
+
+class OwnerQuerySetMixin:
+    """
+    La web es personal: cada usuario solo puede ver, editar y borrar SUS páginas.
+    Las de otros usuarios no aparecen en listas y dan 404 si se intenta abrir su URL.
+    """
+
+    def get_queryset(self):
+        return super().get_queryset().filter(author=self.request.user)

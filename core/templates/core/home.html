@@ -10,7 +10,7 @@
         <p class="hero-lead">
           Crea páginas desde donde estés. Ponles un título, escribe tu contenido y súbeles una foto.
           Guías, proyectos, recuerdos o ideas: edítalas cuando quieras y mantenlas seguras,
-          porque solo se ven cuando inicias sesión. Nada se saldrá de tu control.
+          porque son personales: solo tú las ves, al iniciar sesión. Nada se saldrá de tu control.
         </p>
         {% if request.user.is_authenticated %}
           <a href="{% url 'pages:create' %}" class="btn btn-hero">Crear página</a>
@@ -44,7 +44,7 @@
       <div class="col-md-4 mb-4">
         <div class="feature-icon"><i class="fa fa-lock" aria-hidden="true"></i></div>
         <h5>3. Mantenlas seguras</h5>
-        <p>Tus páginas solo se ven al iniciar sesión. Edítalas o bórralas cuando quieras.</p>
+        <p>Tus páginas son personales: nadie más las ve, ni siquiera otros usuarios. Edítalas o bórralas cuando quieras.</p>
       </div>
     </div>
   </div>
@@ -53,7 +53,7 @@
 {% if latest_pages %}
 <section class="latest">
   <div class="container">
-    <h2 class="text-center mb-4">Últimas páginas</h2>
+    <h2 class="text-center mb-4">Tus últimas páginas</h2>
     <div class="row">
       {% for page in latest_pages %}
         <div class="col-md-4 mb-4">
